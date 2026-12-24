@@ -1,0 +1,37 @@
+:root{--red:#D71935;--bg:#F3F4FC;--card:#fff;--ink:#151A2B;--mut:#747D91;--line:#e7e9f3;--blue:#2879E8;--green:#15935D;--orange:#E58A19;--purple:#7C3AED;--r:14px;--sh:0 4px 16px #27365a0c}
+body{background:var(--bg);color:var(--ink)}
+/* shared components, used by every module */
+.card,.kpi,.modal{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.ph h1{font-size:24px;letter-spacing:-.02em}
+.btn{border-radius:10px}
+main input:not([type=checkbox]):not([type=radio]),main select,main textarea{border:1px solid var(--line);border-radius:10px}
+main :focus-visible{outline:2px solid var(--red);outline-offset:2px}
+main table th{background:#f8f9fd;color:var(--mut);border-bottom:1px solid var(--line)}
+main table td{border-bottom:1px solid #eef0f6}
+.tabs button{border-radius:10px}
+/* sidebar */
+.shell .side{width:210px;flex:0 0 210px;background:#eef0fa;color:var(--ink);border-right:1px solid var(--line)}
+.side .brand img{max-width:150px;height:auto}
+.side .navgrp h4{color:var(--mut)}
+.side .side-navigation a{color:var(--ink);border-radius:0 10px 10px 0;border-left:3px solid transparent;min-height:42px}
+.side .side-navigation a.active{background:#fde8ec;color:var(--red);border-left-color:var(--red)}
+.side .me{display:grid;grid-template-columns:40px 1fr;column-gap:10px;color:var(--ink)}
+.side .me img{grid-row:span 2;width:40px;height:40px;border-radius:50%}
+.side .me button{grid-column:1/-1}
+/* dashboard */
+.v-greeting{position:relative;min-height:120px}
+.v-greeting-mark img{width:68px;height:68px;object-fit:contain}
+.v-greeting-art{position:absolute;right:0;top:0;bottom:0;width:42%;background:url(/vilsun-design-kit/images/header-building.png) right bottom/contain no-repeat}
+.v-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.v-kpi,.v-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);min-width:0}
+.v-dashboard-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.v-dashboard-grid>.v-panel{grid-column:span 4;grid-row:auto;margin:0;padding:16px}
+.v-dashboard-grid>.v-sales-panel{grid-column:span 6}
+.v-dashboard-grid>.v-quick-panel,.v-dashboard-grid>.v-activity-panel{grid-column:span 3}
+.v-dashboard-grid>.v-performance-panel{grid-column:span 5}
+.v-dashboard-grid>.v-pending-panel{grid-column:span 4}
+.v-dashboard-grid>.v-finance-panel{grid-column:span 3}
+.v-profile-hint{display:none}
+@media(max-width:1100px){.v-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.v-dashboard-grid>.v-panel{grid-column:1/-1}.v-greeting-art{display:none}}
+@media(max-width:800px){.shell .side{width:250px}}
+@media(max-width:520px){.v-kpis{grid-template-columns:1fr}}

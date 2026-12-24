@@ -1,0 +1,25 @@
+Redesign the UI of my existing ERP project so it matches reference-design.png exactly. I have attached my project code, the reference design, and an assets kit.
+
+RULES
+- Change only the design. Keep all existing features, routes, APIs, database, authentication and business logic working.
+- Keep my current tech stack. First inspect the code, tell me the stack and list the files you will change, then make the changes.
+- Use the supplied files in images/ and icons/. Do not replace them or generate new ones. The icons are Lucide, chosen as close matches.
+- Bind all cards, charts and lists to my real data. Where no data source exists, use the values in the reference and tell me which ones are placeholders.
+- Show the date and greeting dynamically, with the logged-in user's name.
+
+STYLE
+- Font: Inter or Poppins. Primary red #D90F1F, blue #1E6FEB, green #17A05D, orange #F57C00, purple #7C3AED.
+- Page background: very light lavender-blue (#F3F4FC). White cards, 12-16px radius, thin light border, soft shadow. Dark navy text (#0D0F2B).
+
+LAYOUT (desktop reference 1536x1024)
+1. Left sidebar (about 210px): logo-full.png, Chat with red badge, Dashboard (active: pink background, red left bar), Sales, Purchase, Accounts, GST, HR & Payroll, Inventory, Reports, Settings, user block with avatar.png, Logout, "Upgrade to Vilsun ERP Pro" card with rocket.png and a "Know More" button.
+2. Top bar: search box "Search anything... (Ctrl + K)", notification bell with badge, calendar, dark mode toggle, date pill.
+3. Header: logo-circle.png, "Good Morning, {name}!" with a waving hand emoji, subtitle, header-building.png on the right behind the top area.
+4. Four KPI cards with tinted icon boxes, percentage change and sparklines: Total Sales, Total Purchase, Gross Profit, Outstanding.
+5. Sales Overview red area chart (filters 7D, 1M, 3M, 1Y, Custom, with tooltip), Quick Actions 2x2 (Create Invoice, Add Customer, Purchase Entry, Record Payment), Recent Activities timeline.
+6. Top Customers with progress bars, Business Performance grouped bars (Sales red, Purchase blue), Financial Summary (Cash & Bank, Receivables, Payables).
+
+QUALITY
+- Responsive: the sidebar collapses on tablet and mobile, and cards stack.
+- Apply the same theme to all other pages (tables, forms, buttons, modals).
+- When done, compare your result with the reference, fix differences in spacing, size and color, and list anything you could not match.
