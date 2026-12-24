@@ -2,7 +2,7 @@
   "name": "vilsun-erp-design-preview",
   "private": true,
   "version": "1.0.0",
-  "type": "commonjs",
+  "type": "module",
   "engines": {
     "node": ">=20"
   },
