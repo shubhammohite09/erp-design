@@ -461,3 +461,9 @@ main .filters+.tw{margin-top:5px}
  main .gstinfo{grid-template-columns:minmax(0,1fr)}
  main .paper{padding:10px;overflow-x:auto}
 }
+
+
+/* Vilsun brand visibility: show the complete supplied company logo in the sidebar */
+.side .brand{min-height:76px;display:flex;align-items:center;justify-content:flex-start;padding:8px 10px 16px;margin-bottom:10px}
+.side .brand img{display:block;width:100%;max-width:174px;height:58px;object-fit:contain;object-position:left center;border-radius:0;background:transparent}
+.loginbox>img{display:block;width:min(230px,75%);height:auto;max-height:145px;object-fit:contain;margin:0 auto 18px}
