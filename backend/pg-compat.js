@@ -48,6 +48,8 @@ function translate(sql) {
   sql=sql.replace(/DATE_FORMAT\(\(date_trunc\('month', CURRENT_DATE - interval '(\d+) months'\)\),\s*'%Y-%m-01'\)/gi,"to_char(date_trunc('month', CURRENT_DATE - interval '$1 months'), 'YYYY-MM-01')");
   sql=sql.replace(/DATEDIFF\(CURRENT_DATE,\s*([^()]+)\)/gi,'(CURRENT_DATE - ($1)::date)');
   sql=rewriteIf(sql);
+  // PostgreSQL stores active flags as BOOLEAN, unlike the old MySQL tinyint columns.
+  sql=sql.replace(/\\b(active)\\s*=\\s*1\\b/gi,'$1 = TRUE').replace(/\\b(active)\\s*=\\s*0\\b/gi,'$1 = FALSE');
   sql=sql.replace(/SUM\(\s*([a-zA-Z_][\w.]*\s*=\s*'[^']+')\s*\)/g,'SUM(($1)::int)');
   sql=sql.replace(/ON DUPLICATE KEY UPDATE[\s\S]*$/i, (m)=>{
     const updates=m.replace(/^ON DUPLICATE KEY UPDATE/i,'').split(',').map(x=>x.trim().replace(/VALUES\((\w+)\)/gi,'EXCLUDED.$1'));
