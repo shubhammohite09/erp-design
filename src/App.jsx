@@ -64,8 +64,7 @@ function DocView({u}){const{id}=useParams(),nav=useNavigate();const[d,go,e]=useL
 
 
 
-function Enquiries(){const[l,go,e]=useLoad(()=>api('/enquiries'),[]);
- return<><div className="ph"><h1>Customer enquiries</h1><button className="btn ghost" onClick={()=>navigator.clipboard.writeText(location.origin+'/enquiry').then(()=>notify('Enquiry form link copied.'))}>Copy public form link</button></div><Err e={e}/>
-  {l?.map(x=><Card key={x.id}><div className="ch"><h3>{x.name} {x.company&&<small>· {x.company}</small>}</h3><select value={x.status} onChange={async v=>{await api('/enquiries/'+x.id,{method:'PUT',body:{status:v.target.value}});go()}}><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select></div>
-   <p>{x.message}</p><small className="muted">{x.phone} {x.email&&'· '+x.email} · {dmy(x.created_at)}</small></Card>)}{l&&!l.length&&<p className="muted">No enquiries yet. Share the public form link with customers.</p>}</>}
-
+function Enquiries(){const[l,go,e]=useLoad(()=>api('/enquiries'),[]);const [searchOpen,setSearchOpen]=useState(false),[query,setQuery]=useState('');const rows=(l||[]).filter(x=>(x.name+' '+(x.company||'')+' '+(x.phone||'')+' '+(x.email||'')).toLowerCase().includes(query.toLowerCase()));
+ return<><div className="ph"><h1>Customer enquiries</h1><div className="row"><button className="btn ghost mini-search-btn" onClick={()=>{setSearchOpen(v=>!v);setQuery('')}}><Icon name="search" size={15}/> Search</button><button className="btn ghost" onClick={()=>navigator.clipboard.writeText(location.origin+'/enquiry').then(()=>notify('Enquiry form link copied.'))}>Copy public form link</button></div></div>{searchOpen&&<div className="module-search"><Icon name="search" size={16}/><input autoFocus placeholder="Search enquiries by name, company, phone or email..." value={query} onChange={v=>setQuery(v.target.value)}/><button onClick={()=>{setQuery('');setSearchOpen(false)}}>Close</button></div>}<Err e={e}/>
+  {rows.map(x=><Card key={x.id}><div className="ch"><h3>{x.name} {x.company&&<small>· {x.company}</small>}</h3><select value={x.status} onChange={async v=>{await api('/enquiries/'+x.id,{method:'PUT',body:{status:v.target.value}});go()}}><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select></div>
+   <p>{x.message}</p><small className="muted">{x.phone} {x.email&&'· '+x.email} · {dmy(x.created_at)}</small></Card>)}{l&&!rows.length&&<p className="muted">No matching enquiries found.</p>}</>}
