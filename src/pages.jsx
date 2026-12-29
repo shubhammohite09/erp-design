@@ -12,8 +12,8 @@ export function DocForm(){const{type}=useParams(),nav=useNavigate(),Q=type==='qu
  const rowSet=(l,i,j,v)=>mt(l,M[l].map((r,n)=>n===i?r.map((c,m)=>m===j?v:c):r));
  const editPreview=(path,value)=>{const parts=path.split('.');let val=value;
   const leaf=parts[parts.length-1];
-  if(['qty','price'].includes(leaf)){const n=Number(String(value).replace(/[^0-9.-]/g,''));val=Number.isFinite(n)?n:0;}
-  if(['doc_date','orderDate','delDate'].includes(leaf)){const s=String(value).trim();const m=s.match(/^(\\d{1,2})-([A-Za-z]{3})-(\\d{2,4})$/);if(m){const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];const mm=months.indexOf(m[2].toUpperCase())+1;val=mm?((m[3].length===2?'20':'')+m[3])+'-'+String(mm).padStart(2,'0')+'-'+m[1].padStart(2,'0'):s;}}
+  if(['qty','price'].includes(leaf)){const n=Number(String(value).replace(/,/g,'').replace(/[^0-9.]/g,''));val=Number.isFinite(n)?n:0;}
+  if(['doc_date','orderDate','delDate'].includes(leaf)){const s=String(value).trim();const slash=s.match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})$/);const m=s.match(/^(\\d{1,2})-([A-Za-z]{3})-(\\d{2,4})$/);if(slash){val=slash[3]+'-'+slash[2].padStart(2,'0')+'-'+slash[1].padStart(2,'0');}else if(m){const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];const mm=months.indexOf(m[2].toUpperCase())+1;val=mm?((m[3].length===2?'20':'')+m[3])+'-'+String(mm).padStart(2,'0')+'-'+m[1].padStart(2,'0'):s;}}
   if(parts[0]==='buyer'){const k={name:'company',address:'address',gstin:'gstin'}[parts[1]];if(k)return set(k,val);}
   setF(prev=>{const next={...prev};let dst=next;for(let i=0;i<parts.length-1;i++){const key=/^\\d+$/.test(parts[i])?Number(parts[i]):parts[i];dst[key]=Array.isArray(dst[key])?dst[key].slice():{...dst[key]};dst=dst[key];}const last=/^\\d+$/.test(leaf)?Number(leaf):leaf;dst[last]=val;return next;});
  };
