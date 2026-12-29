@@ -516,3 +516,35 @@ main .filters+.tw{margin-top:5px}
 @media print{.doc-live-preview{display:none!important}}
 
 .preview-inline-edit{display:inline-block;min-width:12px;max-width:100%;border:1px dashed transparent;border-radius:3px;padding:1px 3px;outline:none;cursor:text;white-space:pre-wrap;overflow-wrap:anywhere}.preview-inline-edit:hover,.preview-inline-edit:focus{border-color:#d71935;background:#fff8f8;box-shadow:0 0 0 2px #d7193510}.preview-inline-edit:focus{min-width:24px}
+
+
+/* Larger document workspace: remove the duplicate quick-edit form and use the actual print layout. */
+.doc-editor-layout{grid-template-columns:minmax(350px,.82fr) minmax(580px,1.18fr);gap:16px}
+.doc-live-preview{min-width:0}
+.preview-head-actions{display:flex;align-items:center;gap:10px}
+.preview-real-doc{max-height:calc(100vh - 205px);padding:16px;background:#dfe2e8;overflow:auto}
+.preview-real-scale{zoom:.74;width:210mm}
+.preview-actions{gap:12px}
+.preview-actions>span{flex:1}
+.preview-actions .btn{white-space:nowrap}
+.doc-live-preview.is-fullscreen{position:fixed!important;inset:10px!important;z-index:10000!important;width:auto!important;height:auto!important;max-height:none!important;border-radius:16px!important;display:flex!important;flex-direction:column!important;background:#f7f8fb!important;box-shadow:0 18px 80px rgba(12,18,35,.32)!important}
+.doc-live-preview.is-fullscreen .preview-head{flex:0 0 auto}
+.doc-live-preview.is-fullscreen .preview-real-doc{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto;padding:24px}
+.doc-live-preview.is-fullscreen .preview-real-scale{zoom:.94;width:210mm;margin:0 auto}
+.doc-live-preview.is-fullscreen .preview-actions{flex:0 0 auto;background:#fff}
+@media(max-width:1250px){
+ .doc-editor-layout{grid-template-columns:minmax(0,1fr)}
+ .doc-editor-fields{max-height:none;overflow:visible}
+ .doc-live-preview{position:relative;top:auto}
+ .preview-real-doc{max-height:78vh}
+ .preview-real-scale{zoom:.82}
+}
+@media(max-width:620px){
+ .preview-real-scale{zoom:.48}
+ .preview-head-actions{gap:6px}
+ .preview-head-actions .btn{padding:7px 9px;font-size:10px}
+ .doc-live-preview.is-fullscreen{inset:4px!important}
+ .doc-live-preview.is-fullscreen .preview-real-scale{zoom:.48}
+ .doc-live-preview.is-fullscreen .preview-real-doc{padding:8px}
+ .preview-actions{align-items:flex-start;flex-wrap:wrap}
+}
