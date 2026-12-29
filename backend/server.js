@@ -53,17 +53,17 @@ const buildDoc=async(b,uid,loose)=>{
  DOC_FIELDS.forEach(k=>o[k]=b[k]||null);return o};
 
 // ---- auth & users
-app.post('/api/login',wrap(async(q,s)=>{const[[u]]=await db.query('SELECT * FROM users WHERE username=? AND active=1',[q.body.username]);
+app.post('/api/login',wrap(async(q,s)=>{const[[u]]=await db.query('SELECT * FROM users WHERE username=? AND active=TRUE',[q.body.username]);
  if(!u||!bcrypt.compareSync(q.body.password||'',u.password_hash))return s.status(400).json({error:'Wrong username or password'});
  const user={id:u.id,name:u.name,role:u.role};s.json({token:jwt.sign(user,SECRET,{expiresIn:'12h'}),user})}));
 app.get('/api/users',auth(...ADM),wrap(async(q,s)=>s.json((await db.query('SELECT id,name,username,role,active FROM users ORDER BY id'))[0])));
 app.post('/api/users',auth(...ADM),wrap(async(q,s)=>{const b=q.body;if((b.name||'').trim().length<2)fail('Enter the full name');if(!/^[A-Za-z0-9_.]{3,30}$/.test(b.username||''))fail('Username: 3–30 letters, numbers, dot or underscore (no spaces)');if((b.password||'').length<6)fail('Password must be at least 6 characters');if(!ROLES.includes(b.role))fail('Choose a post');
  await db.query('INSERT INTO users SET ?',[{name:b.name.trim(),username:b.username,role:b.role,password_hash:bcrypt.hashSync(b.password,10)}]);s.json({ok:1,msg:`Login “${b.username}” created for ${b.name.trim()}.`})}));
 app.put('/api/users/:id',auth(...ADM),wrap(async(q,s)=>{const b=q.body;if(b.password)await db.query('UPDATE users SET password_hash=? WHERE id=?',[bcrypt.hashSync(b.password,10),q.params.id]);
- if(b.active!==undefined&&+q.params.id!==q.user.id)await db.query('UPDATE users SET active=? WHERE id=?',[b.active?1:0,q.params.id]);const[[x]]=await db.query('SELECT username FROM users WHERE id=?',[q.params.id]);s.json({ok:1,msg:`${b.password?'Password changed':b.active?'Login enabled':'Login disabled'} for “${x?.username}”.`})}));
+ if(b.active!==undefined&&+q.params.id!==q.user.id)await db.query('UPDATE users SET active=? WHERE id=?',[!!b.active,q.params.id]);const[[x]]=await db.query('SELECT username FROM users WHERE id=?',[q.params.id]);s.json({ok:1,msg:`${b.password?'Password changed':b.active?'Login enabled':'Login disabled'} for “${x?.username}”.`})}));
 
 app.delete('/api/users/:id',auth(...ADM),wrap(async(q,s)=>{if(+q.params.id===q.user.id)fail('You cannot remove your own login');const[[u]]=await db.query('SELECT role,username FROM users WHERE id=?',[q.params.id]);if(!u)fail('Login not found');
- if(u.role==='admin'){const[[{n}]]=await db.query("SELECT COUNT(*) n FROM users WHERE role='admin' AND active=1");if(n<2)fail('At least one admin login must remain')}await db.query('DELETE FROM users WHERE id=?',[q.params.id]);s.json({ok:1,msg:`Login “${u.username}” removed.`})}));
+ if(u.role==='admin'){const[[{n}]]=await db.query("SELECT COUNT(*) n FROM users WHERE role='admin' AND active=TRUE");if(n<2)fail('At least one admin login must remain')}await db.query('DELETE FROM users WHERE id=?',[q.params.id]);s.json({ok:1,msg:`Login “${u.username}” removed.`})}));
 
 // ---- suppliers & customers (master party register)
 const partyInput=b=>{
