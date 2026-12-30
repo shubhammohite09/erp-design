@@ -566,3 +566,29 @@ main .filters+.tw{margin-top:5px}
  .doc-live-preview.is-fullscreen .preview-real-doc{padding:8px!important}
  .doc-live-preview.is-fullscreen .preview-real-scale{margin-left:0!important;margin-right:0!important}
 }
+
+
+/* Final full-screen sizing correction: explicitly reserve the viewport height for the paper canvas. */
+.doc-live-preview.is-fullscreen{
+  position:fixed!important;top:10px!important;right:10px!important;bottom:10px!important;left:10px!important;
+  width:auto!important;height:calc(100vh - 20px)!important;min-height:0!important;max-height:none!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+.doc-live-preview.is-fullscreen>.preview-head,
+.doc-live-preview.is-fullscreen>.preview-actions{flex:0 0 auto!important}
+.doc-live-preview.is-fullscreen>.preview-real-doc{
+  display:block!important;position:relative!important;box-sizing:border-box!important;
+  flex:1 1 auto!important;height:auto!important;min-height:200px!important;max-height:none!important;
+  width:100%!important;overflow:auto!important;overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important;
+}
+.doc-live-preview.is-fullscreen>.preview-real-doc>.preview-real-scale{
+  display:block!important;position:relative!important;width:210mm!important;min-height:0!important;
+  height:auto!important;max-height:none!important;margin:0 auto 28px!important;
+  transform-origin:top left!important;
+}
+@media(max-width:700px){
+ .doc-live-preview.is-fullscreen{top:4px!important;right:4px!important;bottom:4px!important;left:4px!important;height:calc(100vh - 8px)!important}
+ .doc-live-preview.is-fullscreen>.preview-real-doc{min-height:150px!important;padding:8px!important}
+ .doc-live-preview.is-fullscreen>.preview-real-doc>.preview-real-scale{margin-left:0!important;margin-right:0!important}
+}
