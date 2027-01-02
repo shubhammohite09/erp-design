@@ -16,7 +16,7 @@ const NAV_ICONS={'/dashboard':'layoutDashboard','/chat':'messageCircle','/approv
 const home=r=>r==='production'?'/purchase':r==='supervisor'||r==='hr'?'/attendance':'/dashboard';
 
 export default function App(){const[u,setU]=useState(()=>JSON.parse(localStorage.getItem('u')||'null'));
- return<BrowserRouter><Toasts/><AskHost/><Routes><Route path="/enquiry" element={<Enquiry/>}/><Route path="/login" element={u?<Navigate to="/"/>:<Login on={setU}/>}/>
+ return<BrowserRouter><Toasts/><AskHost/><Routes><Route path="/hr-demo" element={<HrManagement/>}/><Route path="/enquiry" element={<Enquiry/>}/><Route path="/login" element={u?<Navigate to="/"/>:<Login on={setU}/>}/>
   <Route path="/*" element={u?<Shell u={u} out={()=>{localStorage.clear();setU(null)}}/>:<Navigate to="/login"/>}/></Routes></BrowserRouter>}
 
 function Login({on}){const[f,setF]=useState({username:'',password:''}),[e,setE]=useState(),[busy,setBusy]=useState(false);
